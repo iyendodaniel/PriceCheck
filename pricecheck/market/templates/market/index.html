@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PriceCheck</title>
+  <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">PriceCheck</div>
+      <div class="nav-links">
+        <a href="{% url 'market:home' %}">Home</a>
+        <a href="{% url 'market:categories' %}">Categories</a>
+        <a href="{% url 'users:login' %}">Login</a>
+        <a href="{% url 'users:signup' %}">Signup</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- Search -->
+  <div class="search-box">
+    <form action="{% url 'market:search' %}" method="GET">
+      <input name="q" placeholder="Search for product (e.g., rice, beans, tomatoes)">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Categories -->
+  <h2>Categories</h2>
+  <div class="grid">
+    {% for category in categories %}
+      <a class="card" href="{% url 'market:category_detail' category.slug %}">{{ category.name|title }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- Trending Products -->
+  <h2>Trending products</h2>
+  <ul class="product-list">
+    {% for product in trending_products %}
+      <li>
+        <a class="product-link" href="{% url 'market:product_detail' product.id %}">
+          <div class="left">
+            <span class="icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 2c2.5 0 6 3.5 8 5.5S22 11 22 13s-2.5 5-4 6-5 3-6 3-3.5-1-6-3-4-4.5-4-6 1.5-6.5 3.5-8S9.5 2 12 2z"/>
+              </svg>
+            </span>
+            <span class="name">{{ product.name }}</span>
+          </div>
+          <div class="meta">
+            <span class="price">₦{{ product.price }}</span>
+            <span class="date">{{ product.time_stamp|date:"M d" }}</span>
+          </div>
+        </a>
+      </li>
+    {% empty %}
+      <p>No trending products available.</p>
+    {% endfor %}
+  </ul>
+
+</main>
+</body>
+</html>

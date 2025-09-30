@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Add Price</title>
+    <link rel="stylesheet" href="{% static 'market/css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-inner">
+          <div class="logo">PriceCheck</div>
+          <div class="nav-links">
+            <a href="{% url 'market:home' %}">Home</a>
+            <a href="{% url 'market:categories' %}">Categories</a>
+            <a href="{% url 'users:login' %}">Login</a>
+            <a href="{% url 'users:signup' %}">Signup</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1>Add Price</h1>
+      <form class="form-card" action="{% url 'market:add_price' %}" method="POST">
+        {% csrf_token %}
+
+        <!-- Category dropdown -->
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+          {% endfor %}
+        </select>
+
+        <!-- Product -->
+        <label for="product">Product</label>
+        <div class="input-field">
+          <input name="product" type="text" placeholder="e.g. Tomatoes" required />
+        </div>
+
+        <!-- Unit dropdown -->
+        <label for="unit">Unit</label>
+        <select id="unit" name="unit" required>
+          {% for unit in units %}
+            <option value="{{ unit.id }}">{{ unit.name }}</option>
+          {% endfor %}
+        </select>
+
+        <!-- Quantity -->
+        <label for="quantity">Quantity</label>
+        <div class="input-field">
+          <input name="quantity" type="number" placeholder="e.g. 1" required />
+        </div>
+
+        <!-- Price -->
+        <label for="price">Price (₦)</label>
+        <div class="input-field">
+          <input name="price" type="number" placeholder="e.g. 10000" required />
+        </div>
+
+        <!-- Location -->
+        <label for="location">Location</label>
+        <div class="input-field">
+          <input name="location" type="text" placeholder="e.g. Mile 12" required />
+        </div>
+
+        <div class="mt-2">
+          <button class="btn primary" type="submit">Submit</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

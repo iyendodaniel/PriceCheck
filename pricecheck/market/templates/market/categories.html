@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Categories - PriceCheck</title>
+  <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">PriceCheck</div>
+      <div class="nav-links">
+        <a href="{% url 'market:home' %}">Home</a>
+        <a href="{% url 'market:categories' %}">Categories</a>
+        <a href="{% url 'users:login' %}">Login</a>
+        <a href="{% url 'users:signup' %}">Signup</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h2>All Categories</h2>
+  <div class="grid">
+    {% for category in categories %}
+      <a class="card" href="{% url 'market:category_detail' category.slug %}">
+        {{ category.name|title }}
+      </a>
+    {% empty %}
+      <p>No categories yet.</p>
+    {% endfor %}
+  </div>
+</main>
+</body>
+</html>

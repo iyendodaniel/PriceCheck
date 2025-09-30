@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">PriceCheck</div>
+      <div class="nav-links">
+        <a href="{% url 'market:home' %}">Home</a>
+        <a href="{% url 'market:categories' %}">Categories</a>
+        <a href="{% url 'users:login' %}">Login</a>
+        <a href="{% url 'users:signup' %}">Signup</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Search Results</h1>
+
+{% if products %}
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Unit</th>
+                <th>Latest Price</th>
+                <th>Trader</th>
+                <th>Location</th>
+                <th>Date Added</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.unit.name }}</td>
+                    <td>
+                        {% if product.price %}
+                            {{ product.price }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if product.name %}
+                            {{ product.trader.get_full_name|default:product.trader.username|title }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if product.location %}
+                            {{ product.location }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if product.time_stamp|date:"M d, Y" %}
+                            {{ product.time_stamp|date:"M d, Y" }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No products found.</p>
+{% endif %}
+
+</main>
+</body>
+</html>

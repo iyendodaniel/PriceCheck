@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ category.name|title }} - PriceCheck</title>
+  <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">PriceCheck</div>
+      <div class="nav-links">
+        <a href="{% url 'market:home' %}">Home</a>
+        <a href="{% url 'market:categories' %}">Categories</a>
+        <a href="{% url 'users:login' %}">Login</a>
+        <a href="{% url 'users:signup' %}">Signup</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <h2>{{ category.name|title }}</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Trader</th>
+          <th>Phone</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Location</th>
+          <th>Price</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>{{ product.trader.get_full_name|default:product.trader.username|title }}</td>
+          <td>{{ product.trader.phone|default:"Not Provided" }}</td>
+          <td>
+              {{ product.name }}
+          </td>
+          <td>{{ product.quantity }} {{ product.unit.name }}</td>
+          <td>{{ product.location }}</td>
+          <td>₦{{ product.price }}</td>
+          <td>{{ product.time_stamp|date:"M d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7">No products yet in this category.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Signup</title>
+    <link rel="stylesheet" href="{% static 'users/css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-inner">
+            <div class="logo">PriceCheck</div>
+          <div class="nav-links">
+            <a href="{% url 'market:home' %}">Home</a>
+            <a href="{% url 'market:categories' %}">Categories</a>
+            <a href="{% url 'users:login' %}">Login</a>
+            <a href="{% url 'users:signup' %}">Signup</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+  <main class="container">
+    <h1>Signup</h1>
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form class="form-card" action="{% url 'users:signup' %}" method="POST">
+      {% csrf_token %}
+
+      <label>Name</label>
+      <div class="input-field">
+        <input type="text" name="username" placeholder="Your name" required>
+      </div>
+      
+      <label>Phone number</label>
+      <div class="input-field">
+        <input type="number" name="phone_number" placeholder="phone number" required>
+      </div>
+      
+      <label>Email</label>
+      <div class="input-field">
+        <input type="text" name="email" placeholder="email" required>
+      </div>
+
+      <label>Password</label>
+      <div class="input-field">
+        <input type="password" name="password" placeholder="password" required>
+      </div>
+      
+      <label>Confirm Password</label>
+      <div class="input-field">
+        <input type="password" name="confirm_password" placeholder="confirm password" required>
+      </div>
+
+      <div class="mt-2">
+        <button class="btn primary" type="submit">Signup</button>
+      </div>
+    </form>
+  </main>
+
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">PriceCheck</div>
+      <div class="nav-links">
+        <a href="{% url 'market:home' %}">Home</a>
+        <a href="{% url 'market:categories' %}">Categories</a>
+        <a href="{% url 'users:login' %}">Login</a>
+        <a href="{% url 'users:signup' %}">Signup</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+    <main class="container">
+      <h1>Admin Dashboard</h1>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Trader</th>
+              <th>Price</th>
+              <th>Location</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+              <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.trader.username }}</td>
+                <td>₦{{ product.price }}</td>
+                <td>{{ product.location }}</td>
+                <td>{{ product.time_stamp|date:"M d" }}</td>
+                <td>
+                  <form method="post" action="{% url 'admins:approve_product' product.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Approve</button>
+                  </form>
+                  <form method="post" action="{% url 'admins:delete_product' product.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6">No pending products to review.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>
